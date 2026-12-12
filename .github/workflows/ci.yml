@@ -1,0 +1,23 @@
+name: Windows build
+
+on:
+  push:
+    branches: [master, main]
+  pull_request:
+    branches: [master, main]
+
+jobs:
+  compile:
+    runs-on: windows-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up MSYS2 UCRT64 toolchain
+        uses: msys2/setup-msys2@v2
+        with:
+          msystem: UCRT64
+          path-type: minimal
+          install: mingw-w64-ucrt-x86_64-gcc
+      - name: Compile banking application
+        shell: msys2 {0}
+        run: gcc -std=c11 -Wall -Wextra -o bank.exe PROJETC.c
