@@ -59,3 +59,7 @@ This is an educational project, not production banking software. It uses local f
 - Ayoub Bizarri
 
 Academic project — Faculté des Sciences Ben M'Sik, 2024–2025.
+
+## License
+
+This project is licensed under the MIT License. See [LICENSE](LICENSE) for details.
